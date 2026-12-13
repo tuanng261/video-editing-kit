@@ -1,0 +1,61 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; overflow: hidden; }
+  #stage { position: relative; }
+  #block { position: absolute; box-sizing: border-box; will-change: transform, opacity; }
+  .card { box-sizing: border-box; display: inline-flex; flex-direction: column; gap: 0.32em; padding: 0.62em 0.85em 0.66em 0.95em; position: relative; }
+  .card::before { content: ""; position: absolute; left: 0; top: 0.62em; bottom: 0.66em; width: 0.16em; border-radius: 1em; background: var(--accent); }
+  .line { display: block; font-weight: 650; line-height: 1.16; letter-spacing: -0.012em; }
+  .small { font-weight: 450; font-size: 0.62em; line-height: 1.25; opacity: 0.78; }
+  .title { font-weight: 550; font-size: 0.6em; text-transform: none; opacity: 0.7; margin-bottom: 0.1em; }
+  .item { display: flex; gap: 0.55em; align-items: baseline; font-weight: 600; font-size: 0.82em; line-height: 1.2; }
+  .dot { flex: none; width: 0.42em; height: 0.42em; border-radius: 50%; background: var(--accent); transform: translateY(-0.12em); }
+</style>
+<div id="stage"><div id="block"><div class="card" id="card"></div></div></div>
+<script>
+// The stage for the on-camera graphics. Every frame is set from the time alone (no CSS animation), so a render is
+// the same every time. Look comes from the user's settings; behaviour (where, when, how it moves) is fixed here.
+const ease = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+let S, parts = [];
+
+window.setup = async (spec) => {
+  S = spec;
+  const st = spec.style, stage = document.getElementById('stage'), block = document.getElementById('block'), card = document.getElementById('card');
+  stage.style.width = spec.W + 'px'; stage.style.height = spec.H + 'px';
+  if (st.font_url) { const f = new FontFace('UserFont', `url("${st.font_url}")`); await f.load(); document.fonts.add(f); }
+  card.style.fontFamily = (st.font_url ? "'UserFont', " : '') + st.font;
+  card.style.color = st.ink; card.style.background = st.paper; card.style.borderRadius = st.radius + 'px';
+  card.style.setProperty('--accent', st.accent);
+  card.style.boxShadow = '0 10px 30px rgba(0,0,0,0.16), 0 1px 3px rgba(0,0,0,0.10)';
+  const c = spec.cue, add = (cls, text, at) => { const d = document.createElement('div'); d.className = cls; d.textContent = text; card.appendChild(d); parts.push({ el: d, at: at || 0 }); return d; };
+  if (c.type === 'lower_third') { add('line', c.name); if (c.role) add('small', c.role, 0.08); }
+  else if (c.type === 'list') {
+    if (c.title) add('title', c.title);
+    for (const it of c.items) { const row = add('item', '', it.t - c.start); const dot = document.createElement('span'); dot.className = 'dot'; const tx = document.createElement('span'); tx.textContent = it.text; row.append(dot, tx); }
+  } else { (c.text.split('\n')).forEach((l, i) => add('line', l, i * 0.07)); if (c.note) add('small', c.note, 0.16); }
+
+  // size: as large as the zone allows, never below the smallest size a phone can read
+  const z = c.zone, min = spec.minPx; let px = Math.round(spec.H * (c.type === 'lower_third' ? 0.042 : 0.052)), ok = false;
+  card.style.maxWidth = z.w + 'px';
+  for (; px >= min; px -= 1) { card.style.fontSize = px + 'px'; const r = card.getBoundingClientRect(); if (r.width <= z.w + 0.5 && r.height <= z.h + 0.5 && !overflows()) { ok = true; break; } }
+  if (!ok) { px = min; card.style.fontSize = px + 'px'; }
+  const r = card.getBoundingClientRect();
+  const x = c.side === 'right' ? z.x : (c.side === 'left' ? z.x + z.w - r.width : z.x);
+  const left = c.type === 'lower_third' ? z.x : Math.round(x), top = Math.round(c.type === 'lower_third' ? z.y + z.h - r.height : z.y + (z.h - r.height) / 2);
+  block.style.left = left + 'px'; block.style.top = top + 'px';
+  const b = { x: left, y: top, w: Math.ceil(r.width), h: Math.ceil(r.height) };
+  const inside = b.x >= spec.margin && b.y >= spec.margin && b.x + b.w <= spec.W - spec.margin && b.y + b.h <= spec.H - spec.margin;
+  return { ok: ok && inside, px, box: b, reason: !ok ? 'the text does not fit beside the person at a readable size' : (!inside ? 'the block would leave the picture' : '') };
+};
+function overflows() { return [...document.querySelectorAll('.line, .small, .title, .item')].some(e => e.scrollWidth > e.clientWidth + 1); }
+
+window.seek = (t) => {                       // t = seconds since this cue's start
+  const c = S.cue, dur = c.end - c.start, block = document.getElementById('block');
+  const inn = ease(t / 0.45), out = ease((t - (dur - 0.30)) / 0.30);
+  const dx = c.type === 'lower_third' ? -26 * (1 - inn) : 0, dy = (c.type === 'lower_third' ? 0 : 18 * (1 - inn)) - 8 * out;
+  block.style.opacity = String(Math.min(inn, 1 - out));
+  block.style.transform = `translate(${dx.toFixed(2)}px, ${dy.toFixed(2)}px)`;
+  for (const p of parts) { const k = ease((t - p.at) / 0.38); p.el.style.opacity = String(k); p.el.style.transform = `translateY(${(10 * (1 - k)).toFixed(2)}px)`; }
+};
+</script>

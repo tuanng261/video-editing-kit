@@ -1,0 +1,52 @@
+# Talking-head kit
+
+A skill for Claude that polishes a talking-to-camera video and gets it ready to publish, in code, with no editing app.
+
+- **Look:** one colour setting for the room, picked from stills, then matched on every later take
+- **Person:** skin lighter or darker, warmer or cooler, less shine; the face the same size in every video
+- **Background:** keep, clean, blur or replace it, without a green screen
+- **Voice:** studio-sounding voice in exact lip sync, in your own cloned voice
+- **Graphics:** key words, lists and a name card that appear beside you as you say them
+- **Publish kit:** title, description with chapters, captions, tags and thumbnail for YouTube
+
+Your name, colours, font, voice and links live in one settings file. Nothing in the kit belongs to a brand.
+
+## Install
+
+Put this folder in `~/.claude/skills/talking-head-kit`, then ask Claude, for example: "make this take look better"
+or "prepare this video for YouTube".
+
+What each part needs:
+
+| Part | Needs |
+|---|---|
+| everything | `ffmpeg`, Python 3.9+ with `numpy` and `pillow` |
+| person, background, graphics placement | a Mac with Xcode's command line tools (`xcode-select --install`) |
+| graphics | Node 18+, then in this folder `npm install` and `npx playwright install chromium`; Whisper (`brew install whisper-cpp`) and a model file |
+| voice | an ElevenLabs account with your own cloned voice; `uv` for Demucs. `--master-only` needs neither |
+
+Parts you have no tools for are skipped with a message; the others still work.
+
+## Use without Claude
+
+    cp settings.example.json /path/to/your/videos/video-settings.json     # then edit it
+    cd /path/to/your/videos
+    python3 ~/.claude/skills/talking-head-kit/scripts/look.py options take.mp4
+    python3 ~/.claude/skills/talking-head-kit/scripts/render.py take.mp4 --still 12
+
+`SKILL.md` is the full walk-through; `references/` explains each part and its limits.
+
+## What it does not do
+
+Green screen keying, cutting retakes, intro and outro cards, screen recordings, music. One person in the frame.
+It does not upload to YouTube: that stays with you.
+
+## Privacy
+
+Face finding and the cut-out run on your machine (Apple's Vision). Speech recognition runs on your machine (Whisper).
+Only the voice step sends anything out: the soundtrack goes to ElevenLabs, on your account, when you run it.
+
+## Before you publish a fork
+
+`python3 tools/leak_scan.py . --words /path/to/your-private-words.txt` checks the folder for your own names, paths,
+keys and media before it leaves your machine. Keep the word list outside the repository.

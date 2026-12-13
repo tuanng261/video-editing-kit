@@ -1,0 +1,27 @@
+{
+  "channel": {
+    "name": "Northwind",
+    "presenter": "Maya Okafor",
+    "role": "Founder, Northwind",
+    "site": "https://northwind.example",
+    "utm": "utm_source=youtube&utm_medium=video",
+    "about": "Northwind is invoicing for small studios: send an invoice, get reminded, get paid.",
+    "links": [{"label": "Website", "url": "https://northwind.example"}],
+    "hashtags": ["#Invoicing", "#SmallBusiness"]
+  },
+  "words": {
+    "never": ["seamless", "game-changing"],
+    "always": {"northwind": "Northwind"}
+  },
+  "style": {
+    "font": "system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif",
+    "font_file": "",
+    "ink": "#111418",
+    "paper": "#FFFFFF",
+    "accent": "#2F6BFF",
+    "radius": 18
+  },
+  "voice": {"voice_id": "", "lufs": -16},
+  "graphics": {"first_side": "left", "sound": false, "min_text_px": 0.04},
+  "whisper_model": ""
+}

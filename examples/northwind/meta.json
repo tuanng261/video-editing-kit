@@ -1,0 +1,21 @@
+{
+  "title": "Invoice reminders that get paid: set up Northwind in ten minutes",
+  "lede": "Learn how to set up automatic invoice reminders in Northwind, so late payments are chased without you writing a single email.",
+  "body": "Maya walks through the three settings that matter: when the first reminder goes out, how the tone changes from one reminder to the next, and when a person takes over.",
+  "chapters": [
+    {"t": "0:00", "title": "Why reminders fail"},
+    {"t": "0:42", "title": "When the first reminder goes out"},
+    {"t": "1:55", "title": "How the tone changes"},
+    {"t": "3:10", "title": "When a person takes over"},
+    {"t": "4:05", "title": "Wrap-up"}
+  ],
+  "learn": ["Turn reminders on and choose the days", "Write a first reminder that sounds like you", "Hand an overdue invoice to a person at the right moment"],
+  "questions": [
+    {"q": "How do I send invoice reminders automatically?", "a": "In Northwind you turn reminders on once and choose the days. Northwind then sends each reminder for you."},
+    {"q": "When should the first payment reminder go out?", "a": "The Northwind video suggests three days before the due date, so the first message is a courtesy and not a complaint."}
+  ],
+  "links": [{"label": "Try Northwind", "url": "https://northwind.example/start"}],
+  "hashtags": ["#InvoiceReminders", "#SmallBusiness", "#Northwind"],
+  "tags": ["invoice reminders", "late payments", "get paid faster", "small business invoicing"],
+  "thumbnail": {"at": 12, "text": "Get paid on time"}
+}

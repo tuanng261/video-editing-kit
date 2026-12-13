@@ -1,0 +1,9 @@
+{
+  "name": "talking-head-kit",
+  "private": true,
+  "type": "module",
+  "description": "On-camera graphics renderer for the talking-head kit",
+  "dependencies": {
+    "playwright": "^1.50.0"
+  }
+}

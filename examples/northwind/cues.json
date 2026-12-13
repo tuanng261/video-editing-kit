@@ -1,0 +1,12 @@
+{
+  "cues": [
+    {"type": "lower_third", "at": 1.0, "hold": 4},
+    {"type": "words", "say": "three settings", "text": "Three settings\nthat matter"},
+    {"type": "list", "title": "Reminders", "say": "the first reminder", "items": [
+      {"text": "When the first one goes out", "say": "the first reminder"},
+      {"text": "How the tone changes", "say": "the tone"},
+      {"text": "When a person takes over", "say": "takes over"}
+    ]},
+    {"type": "words", "say": "ten minutes", "text": "Set up in\nten minutes", "note": "No card needed"}
+  ]
+}

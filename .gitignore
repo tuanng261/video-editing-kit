@@ -1,0 +1,9 @@
+node_modules/
+__pycache__/
+video-settings.json
+*.mp4
+*.mov
+*.wav
+*.words.json
+.DS_Store
+.env*
