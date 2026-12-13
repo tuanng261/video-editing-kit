@@ -5,7 +5,7 @@ A skill for Claude that polishes a talking-to-camera video and gets it ready to 
 - **Look:** one colour setting for the room, picked from stills, then matched on every later take
 - **Person:** skin lighter or darker, warmer or cooler, less shine; the face the same size in every video
 - **Background:** keep, clean, blur or replace it, without a green screen
-- **Voice:** studio-sounding voice in exact lip sync, in your own cloned voice
+- **Voice:** a cleaned and levelled voice for free; optionally, with your own ElevenLabs account, re-voiced in your cloned voice in exact lip sync
 - **Graphics:** key words, lists and a name card that appear beside you as you say them
 - **Publish kit:** title, description with chapters, captions, tags and thumbnail for YouTube
 
@@ -23,7 +23,7 @@ What each part needs:
 | everything | `ffmpeg`, Python 3.9+ with `numpy` and `pillow` |
 | person, background, graphics placement | a Mac with Xcode's command line tools (`xcode-select --install`) |
 | graphics | Node 18+, then in this folder `npm install` and `npx playwright install chromium`; Whisper (`brew install whisper-cpp`) and a model file |
-| voice | an ElevenLabs account with your own cloned voice; `uv` for Demucs. `--master-only` needs neither |
+| voice | nothing extra for cleaning and levelling (`--master-only`). Optional re-voicing: an ElevenLabs account with your own cloned voice, and `uv` for Demucs |
 
 Parts you have no tools for are skipped with a message; the others still work.
 
@@ -45,6 +45,10 @@ It does not upload to YouTube: that stays with you.
 
 Face finding and the cut-out run on your machine (Apple's Vision). Speech recognition runs on your machine (Whisper).
 Only the voice step sends anything out: the soundtrack goes to ElevenLabs, on your account, when you run it.
+
+## Licence
+
+MIT. See `LICENSE`.
 
 ## Before you publish a fork
 

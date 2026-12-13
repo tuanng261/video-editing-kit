@@ -1,5 +1,8 @@
 # Voice
 
+Two levels. `--master-only` is the default: free, no account, it cleans and levels the recorded voice. Re-voicing
+with ElevenLabs is optional, for people who already use it; everything below about speech-to-speech applies only then.
+
 ## Why speech-to-speech
 
 The aim is the person's own voice, as if recorded on a good microphone in a quiet room. Two ways to get there:

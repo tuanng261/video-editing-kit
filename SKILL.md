@@ -15,7 +15,7 @@ tools serve any person, room and brand.
 | Look | room colour, picked once and matched on every take | `look.py` | `references/look.md` |
 | Person | skin lighter or darker, warmer or cooler, less shine; face size and place | `person.py` | `references/look.md` |
 | Background | keep, clean, blur or replace, no green screen | `background.py` | `references/background.md` |
-| Voice | studio-sounding voice in lip sync | `voice.py` | `references/voice.md` |
+| Voice | cleaned and levelled voice; optional re-voicing with ElevenLabs | `voice.py` | `references/voice.md` |
 | Graphics | words, lists, name card beside the speaker | `graphics.py` | `references/graphics.md` |
 | Publish | title, description, captions, tags, thumbnail | `publish.py` | `references/publish.md` |
 
@@ -46,8 +46,8 @@ These habits matter as much as the tools. They come from many rounds of real fee
 1. Check the machine: `ffmpeg` and `ffprobe`, Python with numpy and Pillow. For the person, background and graphics
    placement: a Mac with Xcode's command line tools (Apple's Vision finds the face and cuts out the person; nothing
    leaves the machine). For graphics: Node with Playwright (`npm install && npx playwright install chromium` in this
-   folder) and Whisper (`brew install whisper-cpp` plus a model file). For the voice: an ElevenLabs account with their
-   own cloned voice, and `uv`. Tell them what is missing and what each missing piece switches off; the rest still works.
+   folder) and Whisper (`brew install whisper-cpp` plus a model file). Optional, for re-voicing only: an ElevenLabs account with
+   their own cloned voice, and `uv`. Tell them what is missing and what each missing piece switches off; the rest still works.
 2. Copy `settings.example.json` to `video-settings.json` in the folder where their videos are, and fill it in with
    them: channel name, their name and role, site and links, the words they never use, the spellings that must be
    right, font, three colours (ink, paper, accent), corner roundness. Leave what they do not know yet.
@@ -77,8 +77,9 @@ to keep the old look or pick a new one for this shoot.
 
 ## The voice
 
-`voice.py VIDEO --estimate`, then with their yes `voice.py VIDEO`. `--master-only` is free: it cleans and levels the
-voice that is there, with no re-voicing. Read the report it prints: lip sync, loudness, length, picture untouched.
+Start with `voice.py VIDEO --master-only`: free, no account, it cleans and levels the voice that is there. That is
+the default. Re-voicing is an option for people who use ElevenLabs and have their own cloned voice there: only then
+`voice.py VIDEO --estimate`, and with their yes `voice.py VIDEO`. Do not suggest signing up for it unprompted. Read the report it prints: lip sync, loudness, length, picture untouched.
 Details and failure cases: `references/voice.md`.
 
 Do the voice on the finished picture (after render and graphics), or on the take first: either order works, because
