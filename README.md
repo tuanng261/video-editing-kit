@@ -1,7 +1,8 @@
-# Talking-head kit
+# Video editing kit
 
-A skill for Claude that polishes a talking-to-camera video and gets it ready to publish, in code, with no editing app.
+A skill for Claude that edits a talking-to-camera video from raw take to ready-to-publish, in code, with no editing app.
 
+- **Cut:** dead air, long pauses and retakes out, found from what was said; takes joined
 - **Look:** one colour setting for the room, picked from stills, then matched on every later take
 - **Person:** skin lighter or darker, warmer or cooler, less shine; the face the same size in every video
 - **Background:** keep, clean, blur or replace it, without a green screen
@@ -13,7 +14,7 @@ Your name, colours, font, voice and links live in one settings file. Nothing in 
 
 ## Install
 
-Put this folder in `~/.claude/skills/talking-head-kit`, then ask Claude, for example: "make this take look better"
+Put this folder in `~/.claude/skills/video-editing-kit`, then ask Claude, for example: "edit this take", "cut the pauses"
 or "prepare this video for YouTube".
 
 What each part needs:
@@ -31,14 +32,14 @@ Parts you have no tools for are skipped with a message; the others still work.
 
     cp settings.example.json /path/to/your/videos/video-settings.json     # then edit it
     cd /path/to/your/videos
-    python3 ~/.claude/skills/talking-head-kit/scripts/look.py options take.mp4
-    python3 ~/.claude/skills/talking-head-kit/scripts/render.py take.mp4 --still 12
+    python3 ~/.claude/skills/video-editing-kit/scripts/look.py options take.mp4
+    python3 ~/.claude/skills/video-editing-kit/scripts/render.py take.mp4 --still 12
 
 `SKILL.md` is the full walk-through; `references/` explains each part and its limits.
 
 ## What it does not do
 
-Green screen keying, cutting retakes, intro and outro cards, screen recordings, music. One person in the frame.
+Green screen keying, intro and outro cards, music, B-roll, transitions, screen recordings. One person in the frame.
 It does not upload to YouTube: that stays with you.
 
 ## Privacy

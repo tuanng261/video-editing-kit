@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 async function playwright() {
   try { return await import('playwright'); } catch {}
-  for (const base of [process.env.THK_NODE_MODULES, path.join(here, '..', 'node_modules')].filter(Boolean)) {
+  for (const base of [process.env.VEK_NODE_MODULES, path.join(here, '..', 'node_modules')].filter(Boolean)) {
     try { return createRequire(path.join(base, 'x.js'))('playwright'); } catch {}
   }
   console.error("Playwright is not installed. In the skill's folder run: npm install && npx playwright install chromium");

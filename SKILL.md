@@ -1,17 +1,18 @@
 ---
-name: talking-head-kit
-description: Polish a talking-to-camera video and get it ready to publish, all in code with no editing app. Sets one colour look for the room and one for the person's skin and matches every later take to them, keeps the face the same size in every video, cleans or replaces the background without a green screen, makes the voice sound studio-recorded in exact lip sync, adds on-camera graphics (key words, lists and a name card that appear beside the speaker as they say them), and builds the YouTube kit (title, description with chapters, captions, tags, thumbnail). Use this whenever someone has a take of a person talking to camera and wants it to look or sound better, wants consistent colour across a series, asks about skin tone, shine, background, a cleaner voice, popups or lower thirds while they talk, captions, chapters or a YouTube description, or says things like "make my video look professional", "fix the colour", "add text when I say X", "prepare this for YouTube", even if they never say "talking head".
+name: video-editing-kit
+description: Edit a talking-to-camera video from raw take to ready-to-publish, all in code with no editing app. Cuts dead air, long pauses and retakes from the transcript and joins takes; sets one colour look for the room and one for the person's skin and matches every later take to them; keeps the face the same size in every video; cleans, blurs or replaces the background without a green screen; cleans and levels the voice (optionally re-voices it in the speaker's own cloned voice in exact lip sync); adds on-camera graphics (key words, lists and a name card that appear beside the speaker as they say them); and builds the YouTube kit (title, description with chapters, captions, tags, thumbnail). Use this whenever someone has a recording of a person talking to camera and wants it edited, tightened, polished or published - "edit my video", "cut the pauses", "remove my mistakes", "make it look professional", "fix the colour", "my skin looks shiny", "change the background", "clean up the audio", "add text when I say X", "captions", "prepare this for YouTube" - even if they never say "editing" or "talking head".
 ---
 
-# Talking-head kit
+# Video editing kit
 
-Turns a take of one person talking to camera into a polished video and its publish kit. Six parts, each usable on its
-own. Everything personal (name, colours, font, voice, links, words to avoid) lives in one settings file, so the same
+Turns a raw take of one person talking to camera into a finished video and its publish kit. Seven parts, each usable
+on its own. Everything personal (name, colours, font, voice, links, words to avoid) lives in one settings file, so the same
 tools serve any person, room and brand.
 
 | Part | What it gives | Tool | Read |
 |---|---|---|---|
 | Setup | the settings file | `settings.example.json` | below |
+| Cut | dead air, long pauses and retakes out; takes joined | `cut.py` | `references/cutting.md` |
 | Look | room colour, picked once and matched on every take | `look.py` | `references/look.md` |
 | Person | skin lighter or darker, warmer or cooler, less shine; face size and place | `person.py` | `references/look.md` |
 | Background | keep, clean, blur or replace, no green screen | `background.py` | `references/background.md` |
@@ -52,6 +53,22 @@ These habits matter as much as the tools. They come from many rounds of real fee
    them: channel name, their name and role, site and links, the words they never use, the spellings that must be
    right, font, three colours (ink, paper, accent), corner roundness. Leave what they do not know yet.
 3. Tools find the settings file in the current folder, or take `--settings FILE`.
+
+## The order
+
+Cut first, then the picture, then graphics, then voice, then the publish kit. Graphics and captions are timed to
+the words of the cut video, and the colour match is cheaper on a shorter file. Any part can be skipped.
+
+## Cutting
+
+1. `graphics.py words TAKE`, then `cut.py plan TAKE`.
+2. Read every proposed cut against the transcript. Pauses and the dead air at both ends are safe. A proposed
+   `retake` shows the words it would remove: keep it only when the speaker really started over. Repeating a phrase
+   for emphasis looks the same to the finder; switch those off in `TAKE.cuts.json`.
+3. When a cut removes spoken words, tell the person what goes before applying.
+4. `cut.py apply TAKE`, then `cut.py check "TAKE - cut.mp4"` and look at the joins sheet. A join where the face jumps
+   far needs a graphic over it or a different cut point; `references/cutting.md` has the options.
+5. Run `graphics.py words` again on the cut video.
 
 ## The picture: look, person, background
 
@@ -109,6 +126,6 @@ The kit does not upload. Uploading and pressing Publish stay with the person.
 
 ## What this kit does not do
 
-Say so early when someone expects it: no green screen keying, no cutting of retakes, no intro or outro cards, no
-screen recordings or product demos, no music. It works on one person in the frame. The person and background steps
+Say so early when someone expects it: no green screen keying, no intro or outro cards, no music, no B-roll or
+transitions, no screen recordings or product demos. It works on one person in the frame. The person and background steps
 need a Mac.

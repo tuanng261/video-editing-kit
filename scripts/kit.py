@@ -1,4 +1,4 @@
-"""Shared core of the talking-head kit: settings, video in and out, colour maths, review sheets.
+"""Shared core of the video editing kit: settings, video in and out, colour maths, review sheets.
 
 Every tool in this folder imports this file. Nothing here is specific to one person, brand or room:
 all of that lives in the user's settings file (see settings.example.json).
@@ -27,7 +27,7 @@ DEFAULTS = {
 
 # ---------------------------------------------------------------- settings
 def find_settings(path=None):
-    for p in (path, os.environ.get("THK_SETTINGS"), os.path.join(os.getcwd(), SETTINGS_NAME)):
+    for p in (path, os.environ.get("VEK_SETTINGS"), os.path.join(os.getcwd(), SETTINGS_NAME)):
         if p and os.path.exists(p):
             return os.path.abspath(p)
     return None
@@ -57,8 +57,8 @@ def save_settings(s, path=None):
 
 
 def cache(*parts):
-    root = os.environ.get("THK_CACHE") or os.path.expanduser(
-        "~/Library/Caches/talking-head-kit" if sys.platform == "darwin" else "~/.cache/talking-head-kit")
+    root = os.environ.get("VEK_CACHE") or os.path.expanduser(
+        "~/Library/Caches/video-editing-kit" if sys.platform == "darwin" else "~/.cache/video-editing-kit")
     d = os.path.join(root, *parts)
     os.makedirs(d, exist_ok=True)
     return d

@@ -11,6 +11,7 @@ is not a check: a cut word, a halo around hair or a grey face do not show at tha
 
 What to look for, by step:
 
+- **Cut:** the joins sheet from `cut.py check`; listen across three joins for a clipped word or a click.
 - **Look and person:** skin the same from start to end; no banding in a plain wall; whites still white; the last
   frames (light often changes as someone leans in to stop the camera).
 - **Background:** hair, the shoulders, the gap between arm and body, a fast hand.

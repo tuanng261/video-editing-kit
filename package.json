@@ -1,8 +1,8 @@
 {
-  "name": "talking-head-kit",
+  "name": "video-editing-kit",
   "private": true,
   "type": "module",
-  "description": "On-camera graphics renderer for the talking-head kit",
+  "description": "On-camera graphics renderer for the video editing kit",
   "dependencies": {
     "playwright": "^1.50.0"
   }
