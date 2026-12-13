@@ -43,4 +43,4 @@ takes were shot on different days, grade each one before joining instead: each n
 
 ## What it does not do
 
-No music, no B-roll, no zooms, no transitions, no intro or outro. It makes a clean, tight single-camera talk.
+Zooms, B-roll and music are the next part: `references/mix.md`.

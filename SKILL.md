@@ -5,7 +5,7 @@ description: Edit a talking-to-camera video from raw take to ready-to-publish, a
 
 # Video editing kit
 
-Turns a raw take of one person talking to camera into a finished video and its publish kit. Seven parts, each usable
+Turns a raw take of one person talking to camera into a finished video and its publish kit. Eight parts, each usable
 on its own. Everything personal (name, colours, font, voice, links, words to avoid) lives in one settings file, so the same
 tools serve any person, room and brand.
 
@@ -13,6 +13,7 @@ tools serve any person, room and brand.
 |---|---|---|---|
 | Setup | the settings file | `settings.example.json` | below |
 | Cut | dead air, long pauses and retakes out; takes joined | `cut.py` | `references/cutting.md` |
+| Mix | zooms, B-roll, music, fades | `mix.py` | `references/mix.md` |
 | Look | room colour, picked once and matched on every take | `look.py` | `references/look.md` |
 | Person | skin lighter or darker, warmer or cooler, less shine; face size and place | `person.py` | `references/look.md` |
 | Background | keep, clean, blur or replace, no green screen | `background.py` | `references/background.md` |
@@ -56,7 +57,8 @@ These habits matter as much as the tools. They come from many rounds of real fee
 
 ## The order
 
-Cut first, then the picture, then graphics, then voice, then the publish kit. Graphics and captions are timed to
+Cut first, then the picture, then the mix (zooms, B-roll, music), then graphics, then the publish kit. The
+optional re-voicing goes before the music. Graphics and captions are timed to
 the words of the cut video, and the colour match is cheaper on a shorter file. Any part can be skipped.
 
 ## Cutting
@@ -69,6 +71,13 @@ the words of the cut video, and the colour match is cheaper on a shorter file. A
 4. `cut.py apply TAKE`, then `cut.py check "TAKE - cut.mp4"` and look at the joins sheet. A join where the face jumps
    far needs a graphic over it or a different cut point; `references/cutting.md` has the options.
 5. Run `graphics.py words` again on the cut video.
+
+## The mix: zooms, B-roll, music
+
+Write an `edit.json` from the transcript (format and judgement in `references/mix.md`), then `mix.py plan` and
+`mix.py apply`. Keep it sparing: a push-in on the one sentence that matters, `zoom_joins` to hide the cuts, B-roll
+only where there is something to show, music well under the voice. The kit carries no music or footage; the person
+brings their own, and it is worth asking whether they have the right to use it.
 
 ## The picture: look, person, background
 
@@ -126,6 +135,6 @@ The kit does not upload. Uploading and pressing Publish stay with the person.
 
 ## What this kit does not do
 
-Say so early when someone expects it: no green screen keying, no intro or outro cards, no music, no B-roll or
-transitions, no screen recordings or product demos. It works on one person in the frame. The person and background steps
+Say so early when someone expects it: no green screen keying, no intro or outro cards, no bundled music or stock
+footage, no wipes or spins between shots, no screen recordings or product demos. It works on one person in the frame. The person and background steps
 need a Mac.

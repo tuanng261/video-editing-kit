@@ -3,6 +3,7 @@
 A skill for Claude that edits a talking-to-camera video from raw take to ready-to-publish, in code, with no editing app.
 
 - **Cut:** dead air, long pauses and retakes out, found from what was said; takes joined
+- **Mix:** push-in zooms, a second-camera effect on the cuts, B-roll, your own music ducked under the voice, fades
 - **Look:** one colour setting for the room, picked from stills, then matched on every later take
 - **Person:** skin lighter or darker, warmer or cooler, less shine; the face the same size in every video
 - **Background:** keep, clean, blur or replace it, without a green screen
@@ -39,7 +40,7 @@ Parts you have no tools for are skipped with a message; the others still work.
 
 ## What it does not do
 
-Green screen keying, intro and outro cards, music, B-roll, transitions, screen recordings. One person in the frame.
+Green screen keying, intro and outro cards, wipes between shots, screen recordings. It ships no music or footage: bring your own. One person in the frame.
 It does not upload to YouTube: that stays with you.
 
 ## Privacy
